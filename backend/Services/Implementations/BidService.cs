@@ -125,8 +125,9 @@ public class BidService : IBidService
 
         var bidder = await _userRepository.GetByIdAsync(bidderId);
         var bidderName = bidder?.UserName ?? "Bidder";
+        var totalBids = await _bidRepository.GetBidCountAsync(artwork.Id);
 
-        await _signalRNotificationService.SendBidUpdateAsync(artwork.Id, bid.Amount, bidderName);
+        await _signalRNotificationService.SendBidUpdateAsync(artwork.Id, bidderId, bidderName, bid.Amount, totalBids);
         return true;
     }
 }

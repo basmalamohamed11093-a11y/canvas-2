@@ -171,16 +171,8 @@ export default function ArtworkDetails() {
     try {
       await api.placeBid({ artworkId, amount }, token)
       setBidAmount('')
-      const connection = connectionRef.current
-      if (connection && connection.state === 'Connected') {
-        await connection.invoke('PlaceBid', artworkId, user.id, amount, user.username)
-      } else {
-        console.warn('SignalR not connected. Skipping live broadcast from client.')
-      }
-      const highestData = await api.getHighestBid(artworkId)
-      const historyData = await api.getBidHistory(artworkId)
-      setHighest(highestData)
-      setHistory(historyData)
+      // The backend BidService will now correctly broadcast NewBidPlaced
+      // which will be caught by the useEffect listener to update highest bid and history automatically.
     } catch (error) {
       setNotice(error.message)
     }

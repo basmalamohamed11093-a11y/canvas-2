@@ -46,7 +46,9 @@ public class AuctionFinalizerService : BackgroundService
 
                     await signalRNotificationService.SendAuctionEndNotificationAsync(
                         artwork.Id,
-                        highestBid.Bidder.UserName);
+                        highestBid.BidderId,
+                        highestBid.Bidder.UserName,
+                        highestBid.Amount);
                 }
                 else
                 {
